@@ -7,7 +7,7 @@ title: Darwvin Softphone Privacy Policy
 
 Effective date: 2026-10-05
 
-Last updated: 2026-10-05 (end-to-end encrypted sync: deletion markers, password changes, synced preferences)
+Last updated: 2026-12-05 (payments are handled only by Gumroad and Google Play)
 
 Darwvin Softphone is a SIP softphone for Android and desktop (Windows, Linux, macOS). The app is designed to keep call-related user data local except where network communication is required to provide SIP, media, push, provisioning, diagnostics requested by the user, or user-requested sharing.
 
@@ -19,7 +19,7 @@ Using the app requires a Darwvin account. The account, the free trial, paid plan
 - **Account:** email address, optional name, a bcrypt hash of the password (the password itself is never stored), account creation time, email verification time, and the start and end of the free trial.
 - **Devices:** for each device signed in to the account, a device identifier that is a one-way SHA-256 hash of the operating system's device identifier (Android `ANDROID_ID`, or the desktop machine id) prefixed with an app-specific string, or of a random identifier the app creates when none is available. The raw identifier never leaves the device. With it the service stores the device name (phone manufacturer and model, or computer name), platform, app version, sign-in time and last-seen time.
 - **Website sign-ins:** for sign-ins on darwvin.com, a hashed session token, the browser's user-agent string and times.
-- **Purchases:** for online payments, the plan, amount, currency, payment gateway, the gateway's reference number, status and times; card or bank details are entered only on the payment gateway's own page and never reach Darwvin. For store purchases (Google Play, Cafe Bazaar, Myket), the store, product, a hash of the purchase token and the store's order id. Activation code redemptions and the resulting subscription periods.
+- **Purchases:** for purchases on Gumroad, the Gumroad licence key and what Gumroad reports about the sale (product, sale id, buyer email, sale, renewal, cancellation and refund status and times); card details are entered only on Gumroad's own page and never reach Darwvin. For Google Play purchases, the product, a hash of the purchase token and Google Play's order id. Activation code redemptions and the resulting subscription periods.
 - **Abuse prevention:** a record that a device hash has used a free trial, and a SHA-256 hash of each email address that received a free trial.
 - **IP address:** used in memory to deliver responses and to rate-limit sign-in, sign-up, verification and payment attempts; it is not stored in the account database.
 - **Emails:** verification codes and links, password reset links and one-time website sign-in links are stored only as hashes and expire (after 5 minutes to 48 hours).
@@ -32,8 +32,8 @@ To create and secure the account, verify the email address, run the 7-day free t
 ### Who receives it
 - the hosting provider that runs the service;
 - the email provider used to send transactional emails (recipient address and message content);
-- Zarinpal, for payments made through it (amount, a description, the order id and the account email address);
-- Google Play, Cafe Bazaar or Myket, when a purchase is made through that store (the service asks the store to confirm the purchase);
+- Gumroad, when a Gumroad licence key is redeemed or re-checked (the service sends the key and the product to Gumroad to confirm the purchase);
+- Google Play, when a purchase is made through Google Play (the service asks Google Play to confirm the purchase);
 - the host of the darwvin.com website, which forwards account requests from the website to the service.
 
 ### What is not sent to Darwvin
